@@ -34,26 +34,6 @@ if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
 }
 
-const periodOptions = document.querySelectorAll(".period-option");
-const periodCta = document.querySelector(".period-cta");
-
-if (periodOptions.length && periodCta) {
-    periodOptions.forEach((option) => {
-        option.addEventListener("click", () => {
-            periodOptions.forEach((periodOption) => {
-                periodOption.setAttribute("aria-pressed", String(periodOption === option));
-            });
-
-            const whatsappUrl = new URL(periodCta.href);
-            whatsappUrl.searchParams.set(
-                "text",
-                `Olá Victor! Tenho interesse em saber mais sobre o acompanhamento de ${option.dataset.period}.`
-            );
-            periodCta.href = whatsappUrl.toString();
-        });
-    });
-}
-
 const header = document.querySelector("header");
 
 if (header) {
@@ -72,7 +52,7 @@ if (!prefersReducedMotion.matches) {
     const revealGroups = [
         [".hero .tag, .hero h1, .hero-description, .hero-buttons, .credentials", "up"],
         [".hero-image", "left"],
-        [".section-heading, .period-content, .cta-content", "up"],
+        [".section-heading, .cta-content", "up"],
         [".section-content", "right"],
         [".service-card, .advantage", "up"]
     ];
